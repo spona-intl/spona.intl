@@ -1,177 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2028 HKDSE Admissions Calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2028 HKDSE Admissions Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #dse-calc-widget {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+    }
+    #dse-calc-widget * {
+      box-sizing: border-box;
+    }
+    /* Modern Subject Grid Card */
+    #dse-calc-widget .dse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 16px;
+      background: #ffffff;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
+    }
+    #dse-calc-widget label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    /* Styled Dropdown Boxes */
+    #dse-calc-widget select {
+      appearance: none;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #0f172a;
+      background-color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+    #dse-calc-widget select:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+    #dse-calc-widget select:focus {
+      outline: none;
+      border-color: #3b49df;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 73, 223, 0.15);
+    }
+    /* Results Table */
+    #dse-calc-widget table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    #dse-calc-widget th,
+    #dse-calc-widget td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+    }
+    #dse-calc-widget th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    #dse-calc-widget .sec-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      padding: 10px 16px;
+    }
+    #dse-calc-widget .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    #dse-calc-widget .pass { background: #dcfce7; color: #166534; }
+    #dse-calc-widget .warn { background: #fef9c3; color: #854d0e; }
+    #dse-calc-widget .fail { background: #fee2e2; color: #991b1b; }
+  </style>
 </head>
-    <link rel="stylesheet" href="style.css">
 <body>
 
   <nav>
-  <div class="nav-container">
-    <a href="index.html" class="nav-logo">SPONA <span>Intl.</span></a>
-    
-    <div style="display: flex; align-items: center; gap: 16px; position: relative;">
-      <ul class="nav-links">
-        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-        <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-        <li><a href="events.html" data-i18n="nav_events">Events</a></li> 
-        <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
-       <li><a href="calculator.html" data-i18n="nav_calculator">Admissions Calculator</a></li>
-        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
-      </ul>
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">SPONA <span>Intl.</span></a>
+      
+      <div style="display: flex; align-items: center; gap: 16px; position: relative;">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+          <li><a href="events.html" data-i18n="nav_events">Events</a></li> 
+          <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+          <li><a href="calculator.html" data-i18n="nav_calculator">Admissions Calculator</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
 
-      <!-- Smooth Small Icon Picker Trigger Block -->
-      <div class="custom-lang-container">
-        <button id="langMenuBtn" class="lang-icon-btn" aria-label="Switch Language">
-          <!-- Smaller, Thinner Vector Globe Icon -->
-          <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </button>
+        <div class="custom-lang-container">
+          <button id="langMenuBtn" class="lang-icon-btn" aria-label="Switch Language">
+            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </button>
 
-        <!-- Elegant Floating Pop-up Selection List Menu Box -->
-        <div id="langDropMenu" class="lang-dropdown-menu">
-          <button data-lang-val="en" class="lang-menu-item active">English (EN)</button>
-          <button data-lang-val="zh-TW" class="lang-menu-item">繁體中文 (ZH)</button>
-          <button data-lang-val="hi" class="lang-menu-item">हिन्दी (HI)</button>
-          <button data-lang-val="es" class="lang-menu-item">Español (ES)</button>
-          <button data-lang-val="fr" class="lang-menu-item">Français (FR)</button>
-          <button data-lang-val="ru" class="lang-menu-item">Русский (RU)</button>
-          <button data-lang-val="fil" class="lang-menu-item">Filipino (FIL)</button>
+          <div id="langDropMenu" class="lang-dropdown-menu">
+            <button data-lang-val="en" class="lang-menu-item active">English (EN)</button>
+            <button data-lang-val="zh-TW" class="lang-menu-item">繁體中文 (ZH)</button>
+            <button data-lang-val="hi" class="lang-menu-item">हिन्दी (HI)</button>
+            <button data-lang-val="es" class="lang-menu-item">Español (ES)</button>
+            <button data-lang-val="fr" class="lang-menu-item">Français (FR)</button>
+            <button data-lang-val="ru" class="lang-menu-item">Русский (RU)</button>
+            <button data-lang-val="fil" class="lang-menu-item">Filipino (FIL)</button>
+          </div>
         </div>
       </div>
     </div>
+  </nav>
 
+  <div id="dse-calc-widget">
+    <div class="dse-grid" id="dse-inputs"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>University & Programme</th>
+          <th>Your Score</th>
+          <th>Safe Target</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="dse-results"></tbody>
+    </table>
   </div>
-</nav>
 
-  <div id="dse-calc-widget" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 860px; margin: 24px auto; color: #1e293b;">
-    <style>
-      #dse-calc-widget * { box-sizing: border-box; }
-      #dse-calc-widget .dse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; background: #ffffff; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 18px; }
-      #dse-calc-widget label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: #334155; }
-      #dse-calc-widget select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.95rem; background: #fff; }
-      #dse-calc-widget table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
-      #dse-calc-widget th, #dse-calc-widget td { padding: 11px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
-      #dse-calc-widget th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
-      #dse-calc-widget .sec-row td { background: #e2e8f0; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; padding: 8px 14px; }
-      #dse-calc-widget .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; display: inline-block; }
-      #dse-calc-widget .pass { background: #dcfce7; color: #166534; }
-      #dse-calc-widget .warn { background: #fef9c3; color: #854d0e; }
-      #dse-calc-widget .fail { background: #fee2e2; color: #991b1b; }
-    </style>
+  <script>
+    (function () {
+      const subjects = ["Chinese", "English", "Core Math", "Physics", "Chemistry", "Biology"];
+      const grades = ["5**", "5*", "5", "4", "3", "2", "1", "U"];
+      const defaults = { Chinese: "U", English: "U", "Core Math": "U", Physics: "U", Chemistry: "U", Biology: "U" };
 
-    <div class="dse-grid" id="dse-inputs"></div>
+      // Added "U": 0 to fix NaN calculation errors
+      const pts85 = { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
+      const pts7  = { "5**": 7,   "5*": 6, "5": 5,   "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
+      const pts6  = { "5**": 6,   "5*": 5.5, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
 
-    <table>
-      <thead>
-        <tr>
-          <th>University & Programme</th>
-          <th>Your Score</th>
-          <th>Safe Target</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="dse-results"></tbody>
-    </table>
-  </div>
+      const inputDiv = document.getElementById("dse-inputs");
+      subjects.forEach(sub => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `<label for="dse-${sub}">${sub}</label><select id="dse-${sub}">${grades.map(g => `<option value="${g}" ${g === defaults[sub] ? "selected" : ""}>${g}</option>`).join("")}</select>`;
+        inputDiv.appendChild(wrap);
+        wrap.querySelector("select").addEventListener("change", calculate);
+      });
 
-  <script>
-    (function () {
-      const subjects = ["Chinese", "English", "Core Math", "Physics", "Chemistry", "Biology"];
-      const grades = ["5**", "5*", "5", "4", "3", "2", "1", "U"];
-      const defaults = { Chinese: "U", English: "U", "Core Math": "U", Physics: "U", Chemistry: "U", Biology: "U" };
-
-      const pts85 = { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1 };
-      const pts7 = { "5**": 7, "5*": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
-      const pts6 = { "5**": 6, "5*": 5.5, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
-
-      const inputDiv = document.getElementById("dse-inputs");
-      subjects.forEach(sub => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `<label>${sub}</label><select id="dse-${sub}">${grades.map(g => `<option value="${g}" ${g === defaults[sub] ? "selected" : ""}>${g}</option>`).join("")}</select>`;
-        inputDiv.appendChild(wrap);
-        wrap.querySelector("select").addEventListener("change", calculate);
-      });
-
-      function topN(arr, n) {
-        return [...arr].sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
-      }
-
-      function calculate() {
-        const g = {};
-        subjects.forEach(s => g[s] = document.getElementById(`dse-${s}`).value);
-
-        const all85 = subjects.map(s => pts85[g[s]]);
-        const sorted85 = [...all85].sort((a, b) => b - a);
-        const all7 = subjects.map(s => pts7[g[s]]);
-        const noChi6 = ["English", "Core Math", "Physics", "Chemistry", "Biology"].map(s => pts6[g[s]]);
-
-        const chiPass = pts7[g["Chinese"]] >= 3;
-        const engLvl = pts7[g["English"]];
-        const mathLvl = pts7[g["Core Math"]];
-
-        const best6_85 = topN(all85, 6);
-        const best6_7 = topN(all7, 6);
-        const best5_85 = topN(all85, 5);
-
-        const hkuDent = best6_85 + (0.25 * pts85[g["Biology"]]) + (0.25 * pts85[g["Chemistry"]]);
-        const cuhkMedSci = best6_85 + (0.25 * Math.max(pts85[g["Biology"]], pts85[g["Chemistry"]])) + (0.25 * pts85[g["English"]]);
-        const cuhkPharm = (pts85[g["Chinese"]] + pts85[g["English"]] + pts85[g["Core Math"]] + Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]])) * 1.15;
-        const cuhkBME = (pts85[g["English"]] * 1.5) + (pts85[g["Core Math"]] * 1.5) + (Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]]) * 1.5) + sorted85[3] + sorted85[4];
-
-        const aus5 = topN(noChi6, 5);
-        const aus4 = topN(noChi6, 4);
-        const sciSorted = [pts7[g["Physics"]], pts7[g["Chemistry"]], pts7[g["Biology"]]].sort((a, b) => b - a);
-        const iclPass = pts7[g["Biology"]] >= 5 && sciSorted[0] >= 6 && sciSorted[1] >= 5 && sciSorted[2] >= 5 && engLvl >= 5;
-
-        const sections = [
-          {
-            title: "Hong Kong Local Universities (JUPAS — Requires Chinese Level 3)",
-            rows: [
-              { name: "HKU Dentistry (JS6107)", score: `${hkuDent.toFixed(2)} / 53.55`, target: "48.5+ / 55.25", ok: chiPass && hkuDent >= 47, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU MBBS (JS6456)", score: `${best6_85} / 51`, target: "47+", ok: chiPass && best6_85 >= 45, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK MBChB (JS4501)", score: `${best6_7} / 42`, target: "39+ / 42", ok: chiPass && best6_7 >= 38, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Pharmacy (JS6494)", score: `${best6_85} / 51`, target: "42+ / 51", ok: chiPass && best6_85 >= 40, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Pharmacy (JS4525)", score: `${cuhkPharm.toFixed(1)} / 42.5`, target: "35.5+ / 44.5", ok: chiPass && cuhkPharm >= 33.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Biomedical Sciences (JS6949)", score: `${best6_85} / 51`, target: "41+ / 51", ok: chiPass && best6_85 >= 39, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Biomedical Sciences (JS4550)", score: `${cuhkMedSci.toFixed(2)} / 55.25`, target: "45+ / 55.25", ok: chiPass && cuhkMedSci >= 42.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Biomedical Eng (JS6925)", score: `${best5_85} / 42.5`, target: "33+ / 42.5", ok: chiPass && best5_85 >= 31, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Biomedical Eng (JS4460)", score: `${cuhkBME.toFixed(1)} / 51.5`, target: "46.5+ / 51.5", ok: chiPass && cuhkBME >= 44, note: !chiPass ? "Needs Chi 3" : "" }
-            ]
-          },
-          {
-            title: "Overseas Targets (UK & Australia — Ignores Chinese Grade)",
-            rows: [
-              { name: "Imperial Medical Biosciences BSc (UK)", score: `${g["Biology"]} / ${g["Chemistry"]} / ${g["Physics"]}`, target: "5*5*5", ok: iclPass, note: engLvl < 5 ? "Needs Eng 5 / IELTS 7.0" : "Ignores Chinese" },
-              { name: "Univ. of Melbourne BSc – Biomed Majors (AUS)", score: `${aus5} / 30`, target: "24+ / 30", ok: aus5 >= 22 && engLvl >= 4 && mathLvl >= 4, note: "Ignores Chinese" },
-              { name: "Univ. of Sydney Biomedicine & Health (AUS)", score: `${aus4} / 24`, target: "23+ / 30", ok: aus4 >= 17 && engLvl >= 4, note: "Ignores Chinese" },
-              { name: "UNSW Bachelor of Medical Science (AUS)", score: `${aus4} / 24`, target: "23+ / 30", ok: aus4 >= 17.5 && engLvl >= 4, note: "Ignores Chinese" }
-            ]
-          }
-        ];
-
-        const tbody = document.getElementById("dse-results");
-        tbody.innerHTML = sections.map(sec => `
-          <tr class="sec-row"><td colspan="4">${sec.title}</td></tr>
-          ${sec.rows.map(p => `
-            <tr>
-              <td><strong>${p.name}</strong></td>
-              <td>${p.score}</td>
-              <td>${p.target}</td>
-              <td><span class="badge ${p.ok ? "pass" : (p.note === "Needs Chi 3" ? "fail" : "warn")}">${p.ok ? "On Track" : (p.note || "Keep Pushing")}</span></td>
-            </tr>
-          `).join("")}
-        `).join("");
-      }
-      calculate();
-    })();
-  </script>
-  <!-- END COPY BLOCK -->
-
-</body>
-</html>
+      // Keep the rest of your calculate() function and table rendering logic below...
