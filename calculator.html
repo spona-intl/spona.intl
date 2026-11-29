@@ -82,8 +82,8 @@
   <script>
     (function () {
       const subjects = ["Chinese", "English", "Core Math", "Physics", "Chemistry", "Biology"];
-      const grades = ["5**", "5*", "5", "4", "3", "2", "1"];
-      const defaults = { Chinese: "3", English: "5", "Core Math": "5", Physics: "5*", Chemistry: "5*", Biology: "5*" };
+      const grades = ["5**", "5*", "5", "4", "3", "2", "1", "U"];
+      const defaults = { Chinese: "U", English: "U", "Core Math": "U", Physics: "U", Chemistry: "U", Biology: "U" };
 
       const pts85 = { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1 };
       const pts7 = { "5**": 7, "5*": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
@@ -132,24 +132,24 @@
           {
             title: "Hong Kong Local Universities (JUPAS — Requires Chinese Level 3)",
             rows: [
-              { name: "HKU Dentistry (JS6107)", score: `${hkuDent.toFixed(2)} / 55.25`, target: "45.5+ / 55.25", ok: chiPass && hkuDent >= 45.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU MBBS (JS6456)", score: `${best6_85} / 51`, target: "44+ / 51", ok: chiPass && best6_85 >= 44, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK MBChB (JS4501)", score: `${best6_7} / 42`, target: "38+ / 42", ok: chiPass && best6_7 >= 38, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Pharmacy (JS6494)", score: `${best6_85} / 51`, target: "40.5+ / 51", ok: chiPass && best6_85 >= 40.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Pharmacy (JS4525)", score: `${cuhkPharm.toFixed(1)} / 44.5`, target: "33.5+ / 44.5", ok: chiPass && cuhkPharm >= 33.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Biomedical Sciences (JS6949)", score: `${best6_85} / 51`, target: "39+ / 51", ok: chiPass && best6_85 >= 39, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Biomedical Sciences (JS4550)", score: `${cuhkMedSci.toFixed(2)} / 55.25`, target: "42.5+ / 55.25", ok: chiPass && cuhkMedSci >= 42.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "HKU Biomedical Eng (JS6925)", score: `${best5_85} / 42.5`, target: "30.5+ / 42.5", ok: chiPass && best5_85 >= 30.5, note: !chiPass ? "Needs Chi 3" : "" },
-              { name: "CUHK Biomedical Eng (JS4460)", score: `${cuhkBME.toFixed(1)} / 59.5`, target: "43+ / 59.5", ok: chiPass && cuhkBME >= 43, note: !chiPass ? "Needs Chi 3" : "" }
+              { name: "HKU Dentistry (JS6107)", score: `${hkuDent.toFixed(2)} / 53.55`, target: "48.5+ / 55.25", ok: chiPass && hkuDent >= 47, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU MBBS (JS6456)", score: `${best6_85} / 51`, target: "47+", ok: chiPass && best6_85 >= 45, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK MBChB (JS4501)", score: `${best6_7} / 42`, target: "39+ / 42", ok: chiPass && best6_7 >= 38, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Pharmacy (JS6494)", score: `${best6_85} / 51`, target: "42+ / 51", ok: chiPass && best6_85 >= 40, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Pharmacy (JS4525)", score: `${cuhkPharm.toFixed(1)} / 42.5`, target: "35.5+ / 44.5", ok: chiPass && cuhkPharm >= 33.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Biomedical Sciences (JS6949)", score: `${best6_85} / 51`, target: "41+ / 51", ok: chiPass && best6_85 >= 39, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Sciences (JS4550)", score: `${cuhkMedSci.toFixed(2)} / 55.25`, target: "45+ / 55.25", ok: chiPass && cuhkMedSci >= 42.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Biomedical Eng (JS6925)", score: `${best5_85} / 42.5`, target: "33+ / 42.5", ok: chiPass && best5_85 >= 31, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Eng (JS4460)", score: `${cuhkBME.toFixed(1)} / 51.5`, target: "46.5+ / 51.5", ok: chiPass && cuhkBME >= 44, note: !chiPass ? "Needs Chi 3" : "" }
             ]
           },
           {
             title: "Overseas Targets (UK & Australia — Ignores Chinese Grade)",
             rows: [
-              { name: "Imperial Medical Biosciences BSc (UK)", score: `${g["Biology"]} / ${g["Chemistry"]} / ${g["Physics"]}`, target: "5*55 – 5*5*5", ok: iclPass, note: engLvl < 5 ? "Needs Eng 5 / IELTS 7.0" : "Ignores Chinese" },
-              { name: "Univ. of Melbourne BSc – Biomed Majors (AUS)", score: `${aus5} / 30`, target: "19+ / 30", ok: aus5 >= 19 && engLvl >= 4 && mathLvl >= 4, note: "Ignores Chinese" },
-              { name: "Univ. of Sydney Biomedicine & Health (AUS)", score: `${aus4} / 24`, target: "17+ / 24", ok: aus4 >= 17 && engLvl >= 4, note: "Ignores Chinese" },
-              { name: "UNSW Bachelor of Medical Science (AUS)", score: `${aus4} / 24`, target: "17.5+ / 24", ok: aus4 >= 17.5 && engLvl >= 4, note: "Ignores Chinese" }
+              { name: "Imperial Medical Biosciences BSc (UK)", score: `${g["Biology"]} / ${g["Chemistry"]} / ${g["Physics"]}`, target: "5*5*5", ok: iclPass, note: engLvl < 5 ? "Needs Eng 5 / IELTS 7.0" : "Ignores Chinese" },
+              { name: "Univ. of Melbourne BSc – Biomed Majors (AUS)", score: `${aus5} / 30`, target: "24+ / 30", ok: aus5 >= 22 && engLvl >= 4 && mathLvl >= 4, note: "Ignores Chinese" },
+              { name: "Univ. of Sydney Biomedicine & Health (AUS)", score: `${aus4} / 24`, target: "23+ / 30", ok: aus4 >= 17 && engLvl >= 4, note: "Ignores Chinese" },
+              { name: "UNSW Bachelor of Medical Science (AUS)", score: `${aus4} / 24`, target: "23+ / 30", ok: aus4 >= 17.5 && engLvl >= 4, note: "Ignores Chinese" }
             ]
           }
         ];
