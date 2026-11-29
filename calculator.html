@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2028 HKDSE Admissions Calculator</title>
+</head>
+<body>
+
+
+  <div id="dse-calc-widget" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 860px; margin: 24px auto; color: #1e293b;">
+    <style>
+      #dse-calc-widget * { box-sizing: border-box; }
+      #dse-calc-widget .dse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; background: #ffffff; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 18px; }
+      #dse-calc-widget label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: #334155; }
+      #dse-calc-widget select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.95rem; background: #fff; }
+      #dse-calc-widget table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+      #dse-calc-widget th, #dse-calc-widget td { padding: 11px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+      #dse-calc-widget th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+      #dse-calc-widget .sec-row td { background: #e2e8f0; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; padding: 8px 14px; }
+      #dse-calc-widget .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; display: inline-block; }
+      #dse-calc-widget .pass { background: #dcfce7; color: #166534; }
+      #dse-calc-widget .warn { background: #fef9c3; color: #854d0e; }
+      #dse-calc-widget .fail { background: #fee2e2; color: #991b1b; }
+    </style>
+
+    <div class="dse-grid" id="dse-inputs"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>University & Programme</th>
+          <th>Your Score</th>
+          <th>Safe Target</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="dse-results"></tbody>
+    </table>
+  </div>
+
+  <script>
+    (function () {
+      const subjects = ["Chinese", "English", "Core Math", "Physics", "Chemistry", "Biology"];
+      const grades = ["5**", "5*", "5", "4", "3", "2", "1"];
+      const defaults = { Chinese: "3", English: "5", "Core Math": "5", Physics: "5*", Chemistry: "5*", Biology: "5*" };
+
+      const pts85 = { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1 };
+      const pts7 = { "5**": 7, "5*": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
+      const pts6 = { "5**": 6, "5*": 5.5, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
+
+      const inputDiv = document.getElementById("dse-inputs");
+      subjects.forEach(sub => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `<label>${sub}</label><select id="dse-${sub}">${grades.map(g => `<option value="${g}" ${g === defaults[sub] ? "selected" : ""}>${g}</option>`).join("")}</select>`;
+        inputDiv.appendChild(wrap);
+        wrap.querySelector("select").addEventListener("change", calculate);
+      });
+
+      function topN(arr, n) {
+        return [...arr].sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
+      }
+
+      function calculate() {
+        const g = {};
+        subjects.forEach(s => g[s] = document.getElementById(`dse-${s}`).value);
+
+        const all85 = subjects.map(s => pts85[g[s]]);
+        const sorted85 = [...all85].sort((a, b) => b - a);
+        const all7 = subjects.map(s => pts7[g[s]]);
+        const noChi6 = ["English", "Core Math", "Physics", "Chemistry", "Biology"].map(s => pts6[g[s]]);
+
+        const chiPass = pts7[g["Chinese"]] >= 3;
+        const engLvl = pts7[g["English"]];
+        const mathLvl = pts7[g["Core Math"]];
+
+        const best6_85 = topN(all85, 6);
+        const best6_7 = topN(all7, 6);
+        const best5_85 = topN(all85, 5);
+
+        const hkuDent = best6_85 + (0.25 * pts85[g["Biology"]]) + (0.25 * pts85[g["Chemistry"]]);
+        const cuhkMedSci = best6_85 + (0.25 * Math.max(pts85[g["Biology"]], pts85[g["Chemistry"]])) + (0.25 * pts85[g["English"]]);
+        const cuhkPharm = (pts85[g["Chinese"]] + pts85[g["English"]] + pts85[g["Core Math"]] + Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]])) * 1.15;
+        const cuhkBME = (pts85[g["English"]] * 1.5) + (pts85[g["Core Math"]] * 1.5) + (Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]]) * 1.5) + sorted85[3] + sorted85[4];
+
+        const aus5 = topN(noChi6, 5);
+        const aus4 = topN(noChi6, 4);
+        const sciSorted = [pts7[g["Physics"]], pts7[g["Chemistry"]], pts7[g["Biology"]]].sort((a, b) => b - a);
+        const iclPass = pts7[g["Biology"]] >= 5 && sciSorted[0] >= 6 && sciSorted[1] >= 5 && sciSorted[2] >= 5 && engLvl >= 5;
+
+        const sections = [
+          {
+            title: "Hong Kong Local Universities (JUPAS — Requires Chinese Level 3)",
+            rows: [
+              { name: "HKU Dentistry (JS6107)", score: `${hkuDent.toFixed(2)} / 55.25`, target: "45.5+ / 55.25", ok: chiPass && hkuDent >= 45.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU MBBS (JS6456)", score: `${best6_85} / 51`, target: "44+ / 51", ok: chiPass && best6_85 >= 44, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK MBChB (JS4501)", score: `${best6_7} / 42`, target: "38+ / 42", ok: chiPass && best6_7 >= 38, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Pharmacy (JS6494)", score: `${best6_85} / 51`, target: "40.5+ / 51", ok: chiPass && best6_85 >= 40.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Pharmacy (JS4525)", score: `${cuhkPharm.toFixed(1)} / 44.5`, target: "33.5+ / 44.5", ok: chiPass && cuhkPharm >= 33.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Biomedical Sciences (JS6949)", score: `${best6_85} / 51`, target: "39+ / 51", ok: chiPass && best6_85 >= 39, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Sciences (JS4550)", score: `${cuhkMedSci.toFixed(2)} / 55.25`, target: "42.5+ / 55.25", ok: chiPass && cuhkMedSci >= 42.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Biomedical Eng (JS6925)", score: `${best5_85} / 42.5`, target: "30.5+ / 42.5", ok: chiPass && best5_85 >= 30.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Eng (JS4460)", score: `${cuhkBME.toFixed(1)} / 59.5`, target: "43+ / 59.5", ok: chiPass && cuhkBME >= 43, note: !chiPass ? "Needs Chi 3" : "" }
+            ]
+          },
+          {
+            title: "Overseas Targets (UK & Australia — Ignores Chinese Grade)",
+            rows: [
+              { name: "Imperial Medical Biosciences BSc (UK)", score: `${g["Biology"]} / ${g["Chemistry"]} / ${g["Physics"]}`, target: "5*55 – 5*5*5", ok: iclPass, note: engLvl < 5 ? "Needs Eng 5 / IELTS 7.0" : "Ignores Chinese" },
+              { name: "Univ. of Melbourne BSc – Biomed Majors (AUS)", score: `${aus5} / 30`, target: "19+ / 30", ok: aus5 >= 19 && engLvl >= 4 && mathLvl >= 4, note: "Ignores Chinese" },
+              { name: "Univ. of Sydney Biomedicine & Health (AUS)", score: `${aus4} / 24`, target: "17+ / 24", ok: aus4 >= 17 && engLvl >= 4, note: "Ignores Chinese" },
+              { name: "UNSW Bachelor of Medical Science (AUS)", score: `${aus4} / 24`, target: "17.5+ / 24", ok: aus4 >= 17.5 && engLvl >= 4, note: "Ignores Chinese" }
+            ]
+          }
+        ];
+
+        const tbody = document.getElementById("dse-results");
+        tbody.innerHTML = sections.map(sec => `
+          <tr class="sec-row"><td colspan="4">${sec.title}</td></tr>
+          ${sec.rows.map(p => `
+            <tr>
+              <td><strong>${p.name}</strong></td>
+              <td>${p.score}</td>
+              <td>${p.target}</td>
+              <td><span class="badge ${p.ok ? "pass" : (p.note === "Needs Chi 3" ? "fail" : "warn")}">${p.ok ? "On Track" : (p.note || "Keep Pushing")}</span></td>
+            </tr>
+          `).join("")}
+        `).join("");
+      }
+      calculate();
+    })();
+  </script>
+  <!-- END COPY BLOCK -->
+
+</body>
+</html>
