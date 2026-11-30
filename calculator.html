@@ -210,7 +210,7 @@
         const cuhkPharm = (pts85[g["Chinese"]] + pts85[g["English"]] + pts85[g["Core Math"]] + Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]])) * 1.15;
         const cuhkBME = (pts85[g["English"]] * 1.5) + (pts85[g["Core Math"]] * 1.5) + (Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]]) * 1.5) + sorted85[3] + sorted85[4];
 
-        const aus5 = topN(noChi6, 5);
+          const aus5 = topN(noChi6, 5);
         const sciSorted = [pts7[g["Physics"]], pts7[g["Chemistry"]], pts7[g["Biology"]]].sort((a, b) => b - a);
         const iclPass = pts7[g["Biology"]] >= 5 && sciSorted[0] >= 6 && sciSorted[1] >= 5 && sciSorted[2] >= 5 && engLvl >= 5;
 
@@ -257,4 +257,5 @@
       calculate();
     });
   </script>
-
+</body>
+</html>
