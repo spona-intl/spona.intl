@@ -161,23 +161,100 @@
     </table>
   </div>
 
-  <script>
-    (function () {
+   <script>
+    document.addEventListener("DOMContentLoaded", function () {
       const subjects = ["Chinese", "English", "Core Math", "Physics", "Chemistry", "Biology"];
       const grades = ["5**", "5*", "5", "4", "3", "2", "1", "U"];
       const defaults = { Chinese: "U", English: "U", "Core Math": "U", Physics: "U", Chemistry: "U", Biology: "U" };
 
-      // Added "U": 0 to fix NaN calculation errors
       const pts85 = { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
       const pts7  = { "5**": 7,   "5*": 6, "5": 5,   "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
       const pts6  = { "5**": 6,   "5*": 5.5, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1, "U": 0 };
 
       const inputDiv = document.getElementById("dse-inputs");
+      if (!inputDiv) return;
+
+      inputDiv.innerHTML = "";
       subjects.forEach(sub => {
         const wrap = document.createElement("div");
+        wrap.className = "dse-field";
         wrap.innerHTML = `<label for="dse-${sub}">${sub}</label><select id="dse-${sub}">${grades.map(g => `<option value="${g}" ${g === defaults[sub] ? "selected" : ""}>${g}</option>`).join("")}</select>`;
         inputDiv.appendChild(wrap);
         wrap.querySelector("select").addEventListener("change", calculate);
       });
 
-      // Keep the rest of your calculate() function and table rendering logic below...
+      function topN(arr, n) {
+        return [...arr].sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
+      }
+
+      function calculate() {
+        const g = {};
+        subjects.forEach(s => {
+          const el = document.getElementById(`dse-${s}`);
+          g[s] = el ? el.value : "U";
+        });
+
+        const all85 = subjects.map(s => pts85[g[s]]);
+        const sorted85 = [...all85].sort((a, b) => b - a);
+        const all7 = subjects.map(s => pts7[g[s]]);
+        const noChi6 = ["English", "Core Math", "Physics", "Chemistry", "Biology"].map(s => pts6[g[s]]);
+
+        const chiPass = pts7[g["Chinese"]] >= 3;
+        const engLvl = pts7[g["English"]];
+
+        const best6_85 = topN(all85, 6);
+        const best6_7 = topN(all7, 6);
+
+        const hkuDent = best6_85 + (0.25 * pts85[g["Biology"]]) + (0.25 * pts85[g["Chemistry"]]);
+        const cuhkMedSci = best6_85 + (0.25 * Math.max(pts85[g["Biology"]], pts85[g["Chemistry"]])) + (0.25 * pts85[g["English"]]);
+        const cuhkPharm = (pts85[g["Chinese"]] + pts85[g["English"]] + pts85[g["Core Math"]] + Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]])) * 1.15;
+        const cuhkBME = (pts85[g["English"]] * 1.5) + (pts85[g["Core Math"]] * 1.5) + (Math.max(pts85[g["Physics"]], pts85[g["Chemistry"]], pts85[g["Biology"]]) * 1.5) + sorted85[3] + sorted85[4];
+
+        const aus5 = topN(noChi6, 5);
+        const sciSorted = [pts7[g["Physics"]], pts7[g["Chemistry"]], pts7[g["Biology"]]].sort((a, b) => b - a);
+        const iclPass = pts7[g["Biology"]] >= 5 && sciSorted[0] >= 6 && sciSorted[1] >= 5 && sciSorted[2] >= 5 && engLvl >= 5;
+
+        const sections = [
+          {
+            title: "Hong Kong Local Universities (JUPAS — Requires Chinese Level 3)",
+            rows: [
+              { name: "HKU Dentistry (JS6107)", score: `${hkuDent.toFixed(2)} / 53.55`, target: "48.5+ / 55.25", ok: chiPass && hkuDent >= 47, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU MBBS (JS6456)", score: `${best6_85} / 51`, target: "47+", ok: chiPass && best6_85 >= 45, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK MBChB (JS4501)", score: `${best6_7} / 42`, target: "39+ / 42", ok: chiPass && best6_7 >= 38, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Pharmacy (JS6494)", score: `${best6_85} / 51`, target: "42+ / 51", ok: chiPass && best6_85 >= 40, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Pharmacy (JS4525)", score: `${cuhkPharm.toFixed(1)} / 42.5`, target: "35.5+ / 44.5", ok: chiPass && cuhkPharm >= 33.5, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "HKU Biomedical Sciences (JS6949)", score: `${best6_85} / 51`, target: "41+ / 51", ok: chiPass && best6_85 >= 39, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Sciences (JS4550)", score: `${cuhkMedSci.toFixed(2)} / 55.25`, target: "41+ / 55.25", ok: chiPass && cuhkMedSci >= 39, note: !chiPass ? "Needs Chi 3" : "" },
+              { name: "CUHK Biomedical Engineering (JS4460)", score: `${cuhkBME.toFixed(1)} / 55.25`, target: "34+ / 55.25", ok: chiPass && cuhkBME >= 32, note: !chiPass ? "Needs Chi 3" : "" }
+            ]
+          },
+          {
+            title: "International Pathways (No Chinese Required)",
+            rows: [
+              { name: "Imperial College London (Biological Sciences)", score: iclPass ? "Met (5*55 + Eng 5)" : "Below Req", target: "5*55 + Eng 5", ok: iclPass, note: !iclPass ? "Needs Bio 5, 5*55, Eng 5" : "" },
+              { name: "Australian Group of 8 (Best 5 Non-Chinese)", score: `${aus5} / 30`, target: "23+ / 30", ok: aus5 >= 22, note: aus5 < 22 ? "Below Target" : "" }
+            ]
+          }
+        ];
+
+        const tbody = document.getElementById("dse-results");
+        if (!tbody) return;
+        tbody.innerHTML = sections.map(sec => `
+          <tr class="sec-row"><td colspan="4">${sec.title}</td></tr>
+          ${sec.rows.map(r => {
+            const cls = r.ok ? "pass" : (r.note ? "fail" : "warn");
+            const label = r.ok ? "Competitive" : (r.note || "Reach");
+            return `<tr>
+              <td><strong>${r.name}</strong></td>
+              <td>${r.score}</td>
+              <td>${r.target}</td>
+              <td><span class="badge ${cls}">${label}</span></td>
+            </tr>`;
+          }).join("")}
+        `).join("");
+      }
+
+      calculate();
+    });
+  </script>
+
